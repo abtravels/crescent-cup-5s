@@ -1,23 +1,33 @@
+// Crescent Cup 5s — small seeded random number generator.
+// Every random choice in the game flows through here, so replays and
+// screenshot states stay deterministic for a given seed.
+
 export function mulberry32(seed) {
+  let a = seed >>> 0;
   return function () {
-    let t = (seed += 0x6D2B79F5) | 0;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
 
 export class RNG {
   constructor(seed) {
-    this.next = mulberry32(seed);
+    this.nextFn = mulberry32(seed);
+  }
+
+  next() {
+    return this.nextFn();
   }
 
   range(a, b) {
-    return a + this.next() * (b - a);
+    return a + (b - a) * this.next();
   }
 
   int(a, b) {
-    return a + Math.floor(this.next() * (b - a + 1));
+    return Math.floor(this.range(a, b + 1));
   }
 
   pick(arr) {

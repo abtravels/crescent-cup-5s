@@ -1,3 +1,7 @@
+// Crescent Cup 5s — entrypoint for the make.fun soccer bounty.
+// Running this file with Node 22 copies the playable game and its
+// screenshots into the output directory and writes dossier.json using
+// the kit's vendor/makefun-game.ts helpers. It never modifies game/.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
